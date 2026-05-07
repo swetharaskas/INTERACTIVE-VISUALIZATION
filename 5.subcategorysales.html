@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Subcategory Sales</title>
+  <script>
+window.location.href = "https://alexporter1212.github.io/html/5.%20subcategory_pie.html";
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; margin: 0; padding: 30px; }
+    .header { display: flex; align-items: center; background: white; padding: 15px 30px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; }
+    .back-btn { background-color: #e2e8f0; border: none; padding: 10px 15px; font-size: 16px; border-radius: 5px; cursor: pointer; margin-right: 20px; transition: 0.2s; }
+    .back-btn:hover { background-color: #cbd5e1; }
+    h1 { margin: 0; color: #333; font-size: 24px;}
+    .card { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); width: 100%; max-width: 800px; margin: 0 auto; text-align: center; }
+    .chart-title { margin-top: 0; margin-bottom: 20px; font-size: 20px; color: #4a5568; border-bottom: 2px solid #edf2f7; padding-bottom: 10px; text-align: left;}
+    .tooltip { position: absolute; background: rgba(30, 41, 59, 0.9); color: white; padding: 10px; border-radius: 6px; pointer-events: none; opacity: 0; font-size: 14px; transition: opacity 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.1); z-index: 10;}
+    svg { width: 100%; height: 500px; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <button class="back-btn" onclick="window.location.href='https://alexporter1212.github.io/html/index.html'">⬅ Back to Dashboard</button>
+  <h1>Sub-category Breakdown</h1>
+</div>
+
+<div class="card">
+  <h3 class="chart-title">Sales Distribution by Sub-Category</h3>
+  <div id="chart-container"></div>
+</div>
+
+<div id="tooltip" class="tooltip"></div>
+
+<script>
+  const tooltip = d3.select("#tooltip");
+  const formatCurrency = d3.format("$,.2f");
+
+  d3.csv("Sample-Superstore.csv").then(data => {
+    const grouped = d3.rollup(data, v => d3.sum(v, d => +d.Sales), d => d["Sub-Category"]);
+    const dataset = Array.from(grouped, ([name, value]) => ({name, value}))
+                         .sort((a,b) => b.value - a.value);
+
+    const container = d3.select("#chart-container").node().getBoundingClientRect();
+    const width = container.width;
+    const height = 500;
+    const radius = Math.min(width, height) / 2 - 20;
+
+    const svg = d3.select("#chart-container").append("svg")
+      .append("g").attr("transform", `translate(${width/2},${height/2})`);
+
+    const pie = d3.pie().value(d => d.value)(dataset);
+    
+    // Changed to a Donut Chart for a more modern look
+    const arc = d3.arc().innerRadius(100).outerRadius(radius); 
+    const hoverArc = d3.arc().innerRadius(100).outerRadius(radius + 10); // Expands slightly on hover
+
+    const color = d3.scaleOrdinal(d3.schemeTableau10);
+
+    svg.selectAll("path")
+      .data(pie).enter().append("path")
+      .attr("d", arc)
+      .attr("fill", d => color(d.data.name))
+      .attr("stroke", "white").attr("stroke-width", 2)
+      .attr("cursor", "pointer")
+      .on("mouseover", function(event, d) {
+        d3.select(this).transition().duration(200).attr("d", hoverArc);
+        tooltip.style("opacity", 1).html(`<b>${d.data.name}</b><br>Sales: ${formatCurrency(d.data.value)}`)
+               .style("left", (event.pageX + 15) + "px").style("top", (event.pageY - 30) + "px");
+      })
+      .on("mouseout", function() {
+        d3.select(this).transition().duration(200).attr("d", arc);
+        tooltip.style("opacity", 0);
+      });
+  });
+</script>
+</body>
+</html>

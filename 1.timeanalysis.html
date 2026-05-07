@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<!-- saved from url=(0058)https://alexporter1212.github.io/html/1.%20sales_time.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <title>Sales Over Time Analysis</title>
+  <script src="./Sales Over Time Analysis_files/d3@7"></script>
+  <style>
+    /* Modern Dashboard Styling */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f7f6;
+      margin: 0; 
+      padding: 30px;
+    }
+    
+    .header {
+      display: flex; 
+      align-items: center;
+      background: white; 
+      padding: 15px 30px; 
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
+      margin-bottom: 20px;
+    }
+
+    .back-btn {
+      background-color: #e2e8f0;
+      border: none;
+      padding: 10px 15px;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-right: 20px;
+      transition: background-color 0.2s;
+    }
+
+    .back-btn:hover {
+      background-color: #cbd5e1;
+    }
+
+    h1 { margin: 0; color: #333; font-size: 24px;}
+
+    .card {
+      background: white; 
+      padding: 30px; 
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto; /* Centers the card */
+    }
+
+    .chart-title { 
+      margin-top: 0; 
+      margin-bottom: 20px;
+      font-size: 20px; 
+      color: #4a5568; 
+      border-bottom: 2px solid #edf2f7;
+      padding-bottom: 10px;
+    }
+
+    .tooltip {
+      position: absolute; 
+      background: rgba(30, 41, 59, 0.9); 
+      color: white;
+      padding: 10px; 
+      border-radius: 6px; 
+      pointer-events: none;
+      opacity: 0; 
+      font-size: 14px; 
+      transition: opacity 0.2s;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    svg { 
+      width: 100%; 
+      height: 450px; 
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <button class="back-btn" onclick="window.location.href=&#39;index.html&#39;">⬅ Back to Dashboard</button>
+  <h1>Time Series Analysis</h1>
+</div>
+
+<div class="card">
+  <h3 class="chart-title">Total Sales Over Time (Monthly Trend)</h3>
+  <div id="chart-container"><svg><g transform="translate(60,20)"><path fill="none" stroke="#4e73df" stroke-width="2.5" d="M0,343.73L19.727,375.31L37.545,209.004L57.246,298.04L76.337,313.143L96.064,277.566L115.155,279.674L134.883,299.294L154.61,124.224L173.701,287.776L193.455,134.457L212.545,163.977L232.273,330.934L252,351.158L269.818,264.14L289.519,278.866L308.61,292.072L328.337,309.409L347.428,296.513L367.155,270.08L386.883,180.063L405.973,287.934L425.727,143.089L444.818,146.512L464.545,329.737L484.273,315.319L502.727,221.923L522.428,264.062L541.519,204.79L561.246,258.88L580.337,262.399L600.064,288.875L619.792,151.417L638.883,196.015L658.636,131.911L677.727,74.753L697.455,247.093L717.182,324.021L735,198.665L754.701,271.305L773.792,246.151L793.519,217.809L812.61,242.891L832.337,184.857L852.064,104.433L871.155,137.225L890.909,5.045L910,117.555"></path><circle cx="0" cy="343.73009125" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="19.727272727272727" cy="375.310351" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="37.54545454545455" cy="209.00422074999992" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="57.24621212121212" cy="298.04012875" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="76.3371212121212" cy="313.14306725" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="96.06439393939394" cy="277.5658352999999" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="115.15530303030303" cy="279.67422275" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="134.88257575757575" cy="299.29422737500005" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="154.6098484848485" cy="124.22360990000008" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="173.7007575757576" cy="287.77647275000004" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="193.45454545454547" cy="134.45667072500004" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="212.54545454545453" cy="163.97673337500004" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="232.27272727272728" cy="330.9342543" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="252" cy="351.15791425" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="269.8181818181818" cy="264.139681" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="289.5189393939394" cy="278.865572375" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="308.6098484848485" cy="292.072018875" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="328.33712121212125" cy="309.408801" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="347.4280303030303" cy="296.51269375000004" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="367.15530303030306" cy="270.08042035000005" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="386.88257575757575" cy="180.06326649999988" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="405.9734848484848" cy="287.93399862499996" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="425.72727272727275" cy="143.08916862499984" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="444.8181818181818" cy="146.51155609999972" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="464.54545454545456" cy="329.73690425000007" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="484.27272727272725" cy="315.31885124999997" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="502.7272727272727" cy="221.9234062499999" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="522.4280303030303" cy="264.06237325000006" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="541.5189393939394" cy="204.78988400000003" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="561.2462121212121" cy="258.88026450000007" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="580.3371212121212" cy="262.3986202500001" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="600.0643939393939" cy="288.875033525" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="619.7916666666667" cy="151.41741907500008" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="638.8825757575758" cy="196.01482874999996" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="658.6363636363636" cy="131.91111115000004" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="677.7272727272727" cy="74.75311024999992" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="697.4545454545454" cy="247.09303450000002" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="717.1818181818182" cy="324.02131645000003" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="735" cy="198.66485340000008" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="754.7007575757576" cy="271.305007675" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="773.7916666666666" cy="246.15139185000004" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="793.5189393939394" cy="217.809391475" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="812.6098484848485" cy="242.89064799999997" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="832.3371212121212" cy="184.85711400000008" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="852.0643939393939" cy="104.43338099999983" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="871.1553030303031" cy="137.22499960000007" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="890.909090909091" cy="5.044568749999914" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><circle cx="910" cy="117.55471390000002" r="4.5" fill="#4e73df" stroke="white" stroke-width="1.5" cursor="pointer"></circle><g transform="translate(0,390)" fill="none" font-size="10" font-family="sans-serif" text-anchor="middle" style="font-size: 12px;"><path class="domain" stroke="currentColor" d="M0,6V0H910V6"></path><g class="tick" opacity="1" transform="translate(0,0)"><line stroke="currentColor" y2="6"></line><text fill="currentColor" y="9" dy="0.71em">2014</text></g><g class="tick" opacity="1" transform="translate(232.27272727272728,0)"><line stroke="currentColor" y2="6"></line><text fill="currentColor" y="9" dy="0.71em">2015</text></g><g class="tick" opacity="1" transform="translate(464.54545454545456,0)"><line stroke="currentColor" y2="6"></line><text fill="currentColor" y="9" dy="0.71em">2016</text></g><g class="tick" opacity="1" transform="translate(697.4545454545454,0)"><line stroke="currentColor" y2="6"></line><text fill="currentColor" y="9" dy="0.71em">2017</text></g></g><g fill="none" font-size="10" font-family="sans-serif" text-anchor="end" style="font-size: 12px;"><path class="domain" stroke="currentColor" d="M-6,390H0V0H-6"></path><g class="tick" opacity="1" transform="translate(0,390)"><line stroke="currentColor" x2="-6"></line><text fill="currentColor" x="-9" dy="0.32em">$0</text></g><g class="tick" opacity="1" transform="translate(0,357.5)"><line stroke="currentColor" x2="-6"></line><text fill="currentColor" x="-9" dy="0.32em">$10k</text></g><g class="tick" opacity="1" transform="translate(0,325)"><line stroke="currentColor" x2="-6"></line><text fill="currentColor" x="-9" dy="0.32em">$20k</text></g><g class="tick" opacity="1" transform="translate(0,292.5)"><line stroke="currentColor" x2="-6"></line><text fill="currentColor" x="-9" dy="0.32em">$30k</text></g><g class="tick" opacity="1" transform="translate(0,260.00000000000006)"><line stroke="currentColor" x2="-6"></line><text fill="currentColor" x="-9" dy="0.32em">$40k</text></g><g class="tick" opacity="1" transform="translate(0,227.49999999999997)"><line stroke="currentColor" x2="-6"></line><text fill="currentColor" x="-9" dy="0.32em">$50k</text></g><g class="tick" opacity="1" transform="translate(0,195)"><line stroke="currentColor" x2="-6"></line><text fill="currentColor" x="-9" dy="0.32em">$60k</text></g><g class="tick" opacity="1" transform="translate(0,162.49999999999997)"><line stroke="currentColor" x2="-6"></line><text fill="currentColor" x="-9" dy="0.32em">$70k</text></g><g class="tick" opacity="1" transform="translate(0,130.00000000000003)"><line stroke="currentColor" x2="-6"></line><text fill="currentColor" x="-9" dy="0.32em">$80k</text></g><g class="tick" opacity="1" transform="translate(0,97.5)"><line stroke="currentColor" x2="-6"></line><text fill="currentColor" x="-9" dy="0.32em">$90k</text></g><g class="tick" opacity="1" transform="translate(0,64.99999999999999)"><line stroke="currentColor" x2="-6"></line><text fill="currentColor" x="-9" dy="0.32em">$100k</text></g><g class="tick" opacity="1" transform="translate(0,32.500000000000014)"><line stroke="currentColor" x2="-6"></line><text fill="currentColor" x="-9" dy="0.32em">$100k</text></g><g class="tick" opacity="1" transform="translate(0,0)"><line stroke="currentColor" x2="-6"></line><text fill="currentColor" x="-9" dy="0.32em">$100k</text></g></g></g></svg></div>
+</div>
+
+<div id="tooltip" class="tooltip"></div>
+
+<script>
+  const margin = {top: 20, right: 30, bottom: 40, left: 60};
+  const tooltip = d3.select("#tooltip");
+  const formatCurrency = d3.format("$,.2f");
+  const timeFormat = d3.timeFormat("%B %Y"); // Formats date as "Month Year"
+
+  d3.csv("Sample - Superstore.csv").then(data => {
+    
+    // 1. Clean and Parse Data
+    data.forEach(d => {
+      d.date = new Date(d["Order Date"]);
+      d.sales = +d.Sales;
+    });
+
+    // 2. Aggregate Data by Month (Prevents the line from looking like a chaotic scribble)
+    const grouped = d3.rollup(data, v => d3.sum(v, d => d.sales), d => d3.timeMonth(d.date));
+    const dataset = Array.from(grouped, ([date, sales]) => ({date, sales}))
+                        .sort((a,b) => a.date - b.date); // Ensure dates are in chronological order
+
+    // 3. Setup SVG Dimensions dynamically based on the card size
+    const container = d3.select("#chart-container").node().getBoundingClientRect();
+    const width = container.width - margin.left - margin.right;
+    const height = 450 - margin.top - margin.bottom;
+
+    const svg = d3.select("#chart-container").append("svg")
+      .append("g")
+      .attr("transform", `translate(${margin.left},${margin.top})`);
+
+    // 4. Create Scales
+    const x = d3.scaleTime().domain(d3.extent(dataset, d => d.date)).range([0, width]);
+    const y = d3.scaleLinear().domain([0, d3.max(dataset, d => d.sales)]).nice().range([height, 0]);
+
+    // 5. Draw the Line
+    svg.append("path")
+      .datum(dataset)
+      .attr("fill", "none")
+      .attr("stroke", "#4e73df")
+      .attr("stroke-width", 2.5)
+      .attr("d", d3.line().x(d => x(d.date)).y(d => y(d.sales)));
+
+    // 6. Add Interactive Dots (Data Points)
+    svg.selectAll("circle")
+      .data(dataset)
+      .enter()
+      .append("circle")
+      .attr("cx", d => x(d.date))
+      .attr("cy", d => y(d.sales))
+      .attr("r", 4.5)
+      .attr("fill", "#4e73df")
+      .attr("stroke", "white")
+      .attr("stroke-width", 1.5)
+      .attr("cursor", "pointer")
+      .on("mouseover", (event, d) => {
+        // Enlarge dot on hover
+        d3.select(event.currentTarget).attr("r", 7).attr("fill", "#2e59d9");
+        
+        // Show Tooltip
+        tooltip.style("opacity", 1)
+               .html(`<b>${timeFormat(d.date)}</b><br>Total Sales: ${formatCurrency(d.sales)}`)
+               .style("left", (event.pageX + 15) + "px")
+               .style("top", (event.pageY - 30) + "px");
+      })
+      .on("mouseout", (event) => {
+        // Reset dot size
+        d3.select(event.currentTarget).attr("r", 4.5).attr("fill", "#4e73df");
+        
+        // Hide Tooltip
+        tooltip.style("opacity", 0);
+      });
+
+    // 7. Add Axes
+    svg.append("g")
+       .attr("transform", `translate(0,${height})`)
+       .call(d3.axisBottom(x).ticks(d3.timeYear.every(1)))
+       .style("font-size", "12px");
+
+    svg.append("g")
+       .call(d3.axisLeft(y).tickFormat(d3.format("$.0s"))) // Formats as $10k, $20k
+       .style("font-size", "12px");
+  });
+</script>
+
+
+</body></html>

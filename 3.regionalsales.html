@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!-- saved from url=(0061)https://alexporter1212.github.io/html/3.%20region_bubble.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <title>Regional Sales</title>
+  <script src="./Regional Sales_files/d3@7"></script>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; margin: 0; padding: 30px; }
+    .header { display: flex; align-items: center; background: white; padding: 15px 30px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; }
+    .back-btn { background-color: #e2e8f0; border: none; padding: 10px 15px; font-size: 16px; border-radius: 5px; cursor: pointer; margin-right: 20px; transition: 0.2s; }
+    .back-btn:hover { background-color: #cbd5e1; }
+    h1 { margin: 0; color: #333; font-size: 24px;}
+    .card { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); width: 100%; max-width: 1000px; margin: 0 auto; text-align: center; }
+    .chart-title { margin-top: 0; margin-bottom: 20px; font-size: 20px; color: #4a5568; border-bottom: 2px solid #edf2f7; padding-bottom: 10px; text-align: left;}
+    .tooltip { position: absolute; background: rgba(30, 41, 59, 0.9); color: white; padding: 10px; border-radius: 6px; pointer-events: none; opacity: 0; font-size: 14px; transition: opacity 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    svg { width: 100%; height: 400px; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <button class="back-btn" onclick="window.location.href=&#39;index.html&#39;">⬅ Back to Dashboard</button>
+  <h1>Regional Sales Analysis</h1>
+</div>
+
+<div class="card">
+  <h3 class="chart-title">Sales Volume by Region</h3>
+  <div id="chart-container"><svg><g><g transform="translate(100, 200)"><circle r="64.08939046194988" fill="#4e79a7" opacity="0.8" cursor="pointer" stroke="white" stroke-width="2"></circle><text y="89.08939046194988" text-anchor="middle" font-size="16px" font-weight="bold" fill="#333">South</text></g><g transform="translate(366.6666666666667, 200)"><circle r="80" fill="#f28e2c" opacity="0.8" cursor="pointer" stroke="white" stroke-width="2"></circle><text y="105" text-anchor="middle" font-size="16px" font-weight="bold" fill="#333">West</text></g><g transform="translate(633.3333333333334, 200)"><circle r="69.87328549751115" fill="#e15759" opacity="0.8" cursor="pointer" stroke="white" stroke-width="2"></circle><text y="94.87328549751115" text-anchor="middle" font-size="16px" font-weight="bold" fill="#333">Central</text></g><g transform="translate(900, 200)"><circle r="78.03768502677758" fill="#76b7b2" opacity="0.8" cursor="pointer" stroke="white" stroke-width="2"></circle><text y="103.03768502677758" text-anchor="middle" font-size="16px" font-weight="bold" fill="#333">East</text></g></g></svg></div>
+</div>
+
+<div id="tooltip" class="tooltip"></div>
+
+<script>
+  const tooltip = d3.select("#tooltip");
+  const formatCurrency = d3.format("$,.2f");
+
+  d3.csv("Sample - Superstore.csv").then(data => {
+    const grouped = d3.rollup(data, v => d3.sum(v, d => +d.Sales), d => d.Region);
+    const dataset = Array.from(grouped, ([region, sales]) => ({region, sales}));
+
+    const container = d3.select("#chart-container").node().getBoundingClientRect();
+    const width = container.width;
+    const height = 400;
+
+    const svg = d3.select("#chart-container").append("svg").append("g");
+
+    const x = d3.scalePoint().domain(dataset.map(d => d.region)).range([100, width - 100]);
+    const size = d3.scaleSqrt().domain([0, d3.max(dataset, d => d.sales)]).range([20, 80]);
+    const color = d3.scaleOrdinal(d3.schemeTableau10);
+
+    const bubbles = svg.selectAll("g")
+      .data(dataset).enter().append("g")
+      .attr("transform", d => `translate(${x(d.region)}, ${height / 2})`);
+
+    bubbles.append("circle")
+      .attr("r", d => size(d.sales))
+      .attr("fill", d => color(d.region))
+      .attr("opacity", 0.8)
+      .attr("cursor", "pointer")
+      .attr("stroke", "white").attr("stroke-width", 2)
+      .on("mouseover", (event, d) => {
+        d3.select(event.currentTarget).attr("opacity", 1);
+        tooltip.style("opacity", 1).html(`<b>${d.region} Region</b><br>Sales: ${formatCurrency(d.sales)}`)
+               .style("left", (event.pageX + 15) + "px").style("top", (event.pageY - 30) + "px");
+      })
+      .on("mouseout", (event) => {
+        d3.select(event.currentTarget).attr("opacity", 0.8);
+        tooltip.style("opacity", 0);
+      });
+
+    bubbles.append("text")
+      .attr("y", d => size(d.sales) + 25)
+      .attr("text-anchor", "middle")
+      .attr("font-size", "16px")
+      .attr("font-weight", "bold")
+      .attr("fill", "#333")
+      .text(d => d.region);
+  });
+</script>
+
+</body></html>

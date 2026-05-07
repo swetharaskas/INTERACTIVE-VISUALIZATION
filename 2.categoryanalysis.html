@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!-- saved from url=(0060)https://alexporter1212.github.io/html/2.%20category_bar.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <title>Category Analysis</title>
+  <script src="./Category Analysis_files/d3@7"></script>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; margin: 0; padding: 30px; }
+    .header { display: flex; align-items: center; background: white; padding: 15px 30px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; }
+    .back-btn { background-color: #e2e8f0; border: none; padding: 10px 15px; font-size: 16px; border-radius: 5px; cursor: pointer; margin-right: 20px; transition: 0.2s; }
+    .back-btn:hover { background-color: #cbd5e1; }
+    h1 { margin: 0; color: #333; font-size: 24px;}
+    .card { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); width: 100%; max-width: 1000px; margin: 0 auto; }
+    .chart-title { margin-top: 0; margin-bottom: 20px; font-size: 20px; color: #4a5568; border-bottom: 2px solid #edf2f7; padding-bottom: 10px; }
+    .tooltip { position: absolute; background: rgba(30, 41, 59, 0.9); color: white; padding: 10px; border-radius: 6px; pointer-events: none; opacity: 0; font-size: 14px; transition: opacity 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    svg { width: 100%; height: 450px; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <button class="back-btn" onclick="window.location.href=&#39;index.html&#39;">⬅ Back to Dashboard</button>
+  <h1>Category Analysis</h1>
+</div>
+
+<div class="card">
+  <h3 class="chart-title">Total Sales by Product Category</h3>
+  <div id="chart-container"><svg><g transform="translate(60,20)"><rect x="82.72727272727269" y="27.6665857000015" width="193.030303030303" height="362.3334142999985" fill="#f6c23e" rx="4" cursor="pointer"></rect><rect x="358.48484848484844" y="68.46675537000012" width="193.030303030303" height="321.5332446299999" fill="#f6c23e" rx="4" cursor="pointer"></rect><rect x="634.2424242424242" y="78.41295279999872" width="193.030303030303" height="311.5870472000013" fill="#f6c23e" rx="4" cursor="pointer"></rect><g transform="translate(0,390)" fill="none" font-size="10" font-family="sans-serif" text-anchor="middle" style="font-size: 14px;"><path class="domain" stroke="currentColor" d="M0,6V0H910V6"></path><g class="tick" opacity="1" transform="translate(179.2424242424242,0)"><line stroke="currentColor" y2="6"></line><text fill="currentColor" y="9" dy="0.71em">Technology</text></g><g class="tick" opacity="1" transform="translate(454.99999999999994,0)"><line stroke="currentColor" y2="6"></line><text fill="currentColor" y="9" dy="0.71em">Furniture</text></g><g class="tick" opacity="1" transform="translate(730.7575757575758,0)"><line stroke="currentColor" y2="6"></line><text fill="currentColor" y="9" dy="0.71em">Office Supplies</text></g></g><g fill="none" font-size="10" font-family="sans-serif" text-anchor="end" style="font-size: 12px;"><path class="domain" stroke="currentColor" d="M-6,390H0V0H-6"></path><g class="tick" opacity="1" transform="translate(0,390)"><line stroke="currentColor" x2="-6"></line><text fill="currentColor" x="-9" dy="0.32em">$0</text></g><g class="tick" opacity="1" transform="translate(0,346.66666666666663)"><line stroke="currentColor" x2="-6"></line><text fill="currentColor" x="-9" dy="0.32em">$100k</text></g><g class="tick" opacity="1" transform="translate(0,303.3333333333333)"><line stroke="currentColor" x2="-6"></line><text fill="currentColor" x="-9" dy="0.32em">$200k</text></g><g class="tick" opacity="1" transform="translate(0,260.00000000000006)"><line stroke="currentColor" x2="-6"></line><text fill="currentColor" x="-9" dy="0.32em">$300k</text></g><g class="tick" opacity="1" transform="translate(0,216.66666666666669)"><line stroke="currentColor" x2="-6"></line><text fill="currentColor" x="-9" dy="0.32em">$400k</text></g><g class="tick" opacity="1" transform="translate(0,173.33333333333331)"><line stroke="currentColor" x2="-6"></line><text fill="currentColor" x="-9" dy="0.32em">$500k</text></g><g class="tick" opacity="1" transform="translate(0,130.00000000000003)"><line stroke="currentColor" x2="-6"></line><text fill="currentColor" x="-9" dy="0.32em">$600k</text></g><g class="tick" opacity="1" transform="translate(0,86.66666666666666)"><line stroke="currentColor" x2="-6"></line><text fill="currentColor" x="-9" dy="0.32em">$700k</text></g><g class="tick" opacity="1" transform="translate(0,43.33333333333335)"><line stroke="currentColor" x2="-6"></line><text fill="currentColor" x="-9" dy="0.32em">$800k</text></g><g class="tick" opacity="1" transform="translate(0,0)"><line stroke="currentColor" x2="-6"></line><text fill="currentColor" x="-9" dy="0.32em">$900k</text></g></g></g></svg></div>
+</div>
+
+<div id="tooltip" class="tooltip"></div>
+
+<script>
+  const margin = {top: 20, right: 30, bottom: 40, left: 60};
+  const tooltip = d3.select("#tooltip");
+  const formatCurrency = d3.format("$,.2f");
+
+  d3.csv("Sample - Superstore.csv").then(data => {
+    const grouped = d3.rollup(data, v => d3.sum(v, d => +d.Sales), d => d.Category);
+    
+    // Sort descending for better readability
+    const dataset = Array.from(grouped, ([category, sales]) => ({category, sales}))
+                         .sort((a, b) => b.sales - a.sales);
+
+    const container = d3.select("#chart-container").node().getBoundingClientRect();
+    const width = container.width - margin.left - margin.right;
+    const height = 450 - margin.top - margin.bottom;
+
+    const svg = d3.select("#chart-container").append("svg")
+      .append("g").attr("transform", `translate(${margin.left},${margin.top})`);
+
+    const x = d3.scaleBand().domain(dataset.map(d => d.category)).range([0, width]).padding(0.3);
+    const y = d3.scaleLinear().domain([0, d3.max(dataset, d => d.sales)]).nice().range([height, 0]);
+
+    svg.selectAll("rect")
+      .data(dataset).enter().append("rect")
+      .attr("x", d => x(d.category))
+      .attr("y", d => y(d.sales))
+      .attr("width", x.bandwidth())
+      .attr("height", d => height - y(d.sales))
+      .attr("fill", "#f6c23e")
+      .attr("rx", 4) // Rounded corners on bars
+      .attr("cursor", "pointer")
+      .on("mouseover", (event, d) => {
+        d3.select(event.currentTarget).attr("fill", "#dda20a");
+        tooltip.style("opacity", 1).html(`<b>${d.category}</b><br>Sales: ${formatCurrency(d.sales)}`)
+               .style("left", (event.pageX + 15) + "px").style("top", (event.pageY - 30) + "px");
+      })
+      .on("mouseout", (event) => {
+        d3.select(event.currentTarget).attr("fill", "#f6c23e");
+        tooltip.style("opacity", 0);
+      });
+
+    svg.append("g").attr("transform", `translate(0,${height})`).call(d3.axisBottom(x)).style("font-size", "14px");
+    svg.append("g").call(d3.axisLeft(y).tickFormat(d3.format("$.0s"))).style("font-size", "12px");
+  });
+</script>
+
+</body></html>
